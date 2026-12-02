@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static website generator for gianlucamittone.github.io.
+"""Static website generator for giemp95.github.io.
 
 The site text is derived from the CV sources, never written by hand:
   cv/curriculum.tex       order and selection of the entries (full variant)
@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CV = ROOT / "cv"
 STATIC = Path(__file__).resolve().parent / "static"
-BASE_URL = "https://gianlucamittone.github.io"
+BASE_URL = "https://giemp95.github.io"
 PDF_FULL = ("curriculum_censored.pdf", "Gianluca_Mittone_CV.pdf")
 PDF_SHORT = ("curriculum_short_censored.pdf", "Gianluca_Mittone_CV_short.pdf")
 
@@ -586,10 +586,11 @@ def slug(t):
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
 
-def page(title, current, body, desc, data, jsonld=""):
+def page(title, current, body, desc, data, jsonld="", base=""):
     nav = "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == current else "", t) for h, t in NAV)
     today = datetime.date.today().strftime("%-d %B %Y") if sys.platform != "win32" else datetime.date.today().isoformat()
     canonical = BASE_URL + "/" + ("" if current == "index.html" else current)
+    base_tag = '<base href="%s/">\n' % BASE_URL if base else ""
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -597,7 +598,7 @@ def page(title, current, body, desc, data, jsonld=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc, quote=True)}">
-<link rel="canonical" href="{canonical}">
+{base_tag}<link rel="canonical" href="{canonical}">
 <meta property="og:title" content="{html.escape(title, quote=True)}">
 <meta property="og:description" content="{html.escape(desc, quote=True)}">
 <meta property="og:type" content="website">
@@ -739,7 +740,7 @@ def build(out_dir):
     pages["activities.html"] = page("Projects & activities \u2013 " + me, "activities.html", body,
                                     "Research projects, visiting positions, teaching, committees and events of " + me + ".", data)
     pages["404.html"] = page("Page not found", "", '<section class="page-head"><h1>Page not found</h1>'
-                             '<p class="lead"><a href="index.html">Back to the home page</a></p></section>', "Page not found", data)
+                             '<p class="lead"><a href="index.html">Back to the home page</a></p></section>', "Page not found", data, base=True)
 
     # --- write -----------------------------------------------------------
     if UNKNOWN_MACROS:

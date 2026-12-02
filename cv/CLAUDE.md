@@ -2,7 +2,7 @@
 
 LaTeX CV of Gianluca Mittone (based on the *LuxSleek-CV 1.1* template, heavily modified). The CV is assembled in [curriculum.tex](curriculum.tex) from many small single-entry `.tex` files. Output: `curriculum.pdf`.
 
-This folder is the `cv/` subfolder of the repo `gianlucamittone.github.io`; its PDFs will be linked from the GitHub Pages site. Repo-level rules: [../CLAUDE.md](../CLAUDE.md). All paths and commands below are relative to this `cv/` folder.
+This folder is the `cv/` subfolder of the repo `giemp95.github.io`; its PDFs will be linked from the GitHub Pages site. Repo-level rules: [../CLAUDE.md](../CLAUDE.md). All paths and commands below are relative to this `cv/` folder.
 
 Folder-specific rules: [content/CLAUDE.md](content/CLAUDE.md) (entries) and [technical/CLAUDE.md](technical/CLAUDE.md) (layout/macros). Read the relevant one before editing there.
 
@@ -85,5 +85,5 @@ Rules for ToDos:
 3. **Privacy.** Contact data (phone, address, birth year, family status) lives only in the git-ignored `technical/private_data.tex`. Do not copy it into tracked files, commits, the website or external services.
 4. **Keep numbers in sync.** `content/statements/personal_statement.tex` and `technical/left_column.tex` contain hard-coded claims (number of publications, H-index, years of experience, current roles, awards) that must be consistent with the rest of the CV. When adding publications, awards, projects, or ending/starting a position, check whether these need updating, and *tell the user* rather than silently changing a metric you cannot verify (the H-index comes from Google Scholar).
 5. **Current/ongoing items** use `present` as end date; when an item ends, replace it with the actual end date only if the user says so.
-6. This folder lives in the git repo `gianlucamittone.github.io` (see [../CLAUDE.md](../CLAUDE.md) for repo-level rules: privacy of the public repo, what is versioned, commits). Build intermediates are git-ignored; `curriculum_censored.pdf` is versioned and must be rebuilt after any source change; `curriculum.pdf` is git-ignored. Do not delete any file without asking.
+6. This folder lives in the git repo `giemp95.github.io` (see [../CLAUDE.md](../CLAUDE.md) for repo-level rules: privacy of the public repo, what is versioned, commits). Build intermediates are git-ignored; `curriculum_censored.pdf` is versioned and must be rebuilt after any source change; `curriculum.pdf` is git-ignored. Do not delete any file without asking.
 7. The same real-world thing can legitimately appear in several sections (e.g. XFFL appears as project ×3, software, PhD thesis; ICTP as teaching; ITADATA as event and conference). Keep these consistent in names/dates, but they are separate files in separate folders.

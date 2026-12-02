@@ -1,6 +1,6 @@
-# gianlucamittone.github.io – repository rules
+# giemp95.github.io – repository rules
 
-This repo is the main endpoint for Gianluca Mittone's CV and (soon) his GitHub Pages site (`https://gianlucamittone.github.io`). It holds two things: the LaTeX source of the CV, and the website that presents it.
+This repo is the main endpoint for Gianluca Mittone's CV and his GitHub Pages site (`https://giemp95.github.io`). It holds two things: the LaTeX source of the CV, and the website that presents it.
 
 ## Layout
 

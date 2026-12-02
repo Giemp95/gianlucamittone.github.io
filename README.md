@@ -1,4 +1,4 @@
-# gianlucamittone.github.io
+# giemp95.github.io
 
 Personal homepage and CV of Gianluca Mittone, postdoctoral researcher in computer science (HPC and AI, Federated Learning) at the University of Turin.
 
@@ -8,7 +8,7 @@ Personal homepage and CV of Gianluca Mittone, postdoctoral researcher in compute
 |---|---|
 | LaTeX CV (`cv/`) | Done and checked against the PhD and postdoc annual reports. 8 pages, automatic layout. |
 | Published CVs | `cv/curriculum_censored.pdf` (full) and `cv/curriculum_short_censored.pdf` (3–4 pages, for RTD-A/B and EU postdoc applications). Neither contains private contact data or a photo. |
-| Website | Built (generator in `site/`), deployed by GitHub Actions to https://gianlucamittone.github.io. |
+| Website | Built (generator in `site/`), deployed by GitHub Actions to https://giemp95.github.io. |
 
 ## Repository layout
 
