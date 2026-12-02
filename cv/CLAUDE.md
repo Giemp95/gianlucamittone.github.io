@@ -14,10 +14,11 @@ Folder-specific rules: [content/CLAUDE.md](content/CLAUDE.md) (entries) and [tec
 | `content/<topic>/YYYY_name.tex` | One CV entry per file (see content/CLAUDE.md). |
 | `technical/` | Style macros (`commands.tex`), automatic page-flow macros (`layout.tex`), page-1 sidebar (`left_column.tex`), left strip for pages 2+ (`left_banner.tex`). |
 | `bibliography.bib` | BibTeX/biblatex database for the Publications section. Entries are printed with `\printpublication{key}`. |
-| `profile.jpg` | Photo used in `left_column.tex`. |
+| `profile.jpg` | Photo, **not used in the PDFs** (dropped on purpose, 2026-12-02); kept for the website only. |
+| `build.sh` | Builds the four variants (below). |
 | `technical/private_data.tex` | **Git-ignored, never commit.** Phone, address, birth year, family status (macros `\privatecontact`, `\privatepersonal` used by `left_column.tex`). Missing on a fresh clone: the build then simply omits these lines. |
-| `curriculum_censored.pdf` | The published CV, built without `private_data.tex` (command in *Build*). Versioned. |
-| `curriculum.pdf` | Full local CV with contact data. **Git-ignored**, never publish. |
+| `curriculum_censored.pdf`, `curriculum_short_censored.pdf` | The published CVs (full and short), built without `private_data.tex`. Versioned. |
+| `curriculum.pdf`, `curriculum_short.pdf` | Private builds with contact data. **Git-ignored**, never publish. |
 
 Generated files, never edit by hand and never treat as source: `curriculum.pdf`, `.aux`, `.bbl`, `.bcf`, `.log`, `.out`, `.run.xml`, `.synctex.gz`, `.blg`, `.fdb_latexmk`, `.fls`, and **`curriculum-boldnames.bib`** (auto-written by `\addboldnames` in the preamble). `.DS_Store` files are noise.
 
@@ -29,13 +30,16 @@ Engine is **pdflatex** + **biber** (biblatex, `backend=biber`). Build from the p
 latexmk -pdf -interaction=nonstopmode curriculum.tex
 ```
 
-(or `pdflatex` → `biber curriculum` → `pdflatex` ×2). This produces the full, private `curriculum.pdf`. The **censored PDF to publish** is built with:
+Build **all four variants** with `./build.sh` (full/short × private/censored):
 
-```
-latexmk -pdf -interaction=nonstopmode -jobname=curriculum_censored -pretex='\def\censored{}' -usepretex curriculum.tex
-```
+| Output | Flags (`-pretex`) | Versioned |
+|---|---|---|
+| `curriculum.pdf` | none | no (private) |
+| `curriculum_short.pdf` | `\def\shortcv{}` | no (private) |
+| `curriculum_censored.pdf` | `\def\censored{}` | yes |
+| `curriculum_short_censored.pdf` | `\def\censored{}\def\shortcv{}` | yes |
 
-Rebuild both after every source change, and check that `curriculum_censored.pdf` contains no phone number, street address, birth year or private email. Paths are relative to the project root, so always compile from the root. After any change, rebuild and check the log for errors, missing bib keys, and `Overfull \hbox` warnings (there should be none), and look at the PDF pages. Only report a change as working once it compiled. Page count is whatever the content needs (6 pages at the time of the automatic-layout rewrite, 2026-12-02); don't try to hit a page count by shrinking spacing unless asked.
+The short CV (3–4 pages, for RTD-A/B and EU postdoc applications) is the same source with the full-only parts wrapped in `\ifdefined\shortcv\else ... \fi` in `curriculum.tex`. A heading must be wrapped together with its entries, otherwise it would glue to the next visible entry. Rebuild all variants after every source change, and check that `curriculum_censored.pdf` contains no phone number, street address, birth year or private email. Paths are relative to the project root, so always compile from the root. After any change, rebuild and check the log for errors, missing bib keys, and `Overfull \hbox` warnings (there should be none), and look at the PDF pages. Only report a change as working once it compiled. Page count is whatever the content needs (full 8 pages, short 4 pages on 2026-12-02); don't try to hit a page count by shrinking spacing unless asked.
 
 **Bibliography gotcha:** never write `\'{\i}` / `{\'{\i}}` in `bibliography.bib` – biber turns it into a combining accent (U+0301) that pdflatex's `inputenc` rejects. Use `\'i` or the literal `í`.
 
@@ -53,6 +57,7 @@ Pagination is fully automatic (implemented in [technical/layout.tex](technical/l
 
 ## Structure of `curriculum.tex`
 
+- **Section order** (full CV): Personal Statement (with highlights: publications, citations, H-index, awards, funding), Research Experience, Education (+ PhD Schools), Selected Publications (6 `\pub`), Awards, Research Projects (subsections *Principal and Co-Principal Investigator* / *Participant and Collaborator*, grouped by role), Open-Source Software, Experience Abroad, Teaching and Supervision, Review activity, Events Organization, Scientific Conferences, Service and Outreach, Complete List of Publications, Miscellaneous. Rationale: evidence-based academic-CV guidelines (strongest material first, selective, role-grouped). The role-grouped project subsections replace the earlier international/national split (the `projects/international` and `projects/national` folders remain as storage).
 - Sections: `\cvsection{Section Title}` (main heading, blue, with rule). Sub-headings inside a section: `\cvsubsection{Title}` (spacing above is added automatically when it is not directly under a section heading). No `\is` after them.
 - Entries within a section are inserted with `\entry{content/<topic>/<file>.tex}` (not `\input`), one per line, indented 4 spaces. Separator comment `%-------------------------------%` precedes every section heading.
 - **Order**: sections appear in the order currently in the file; entries inside a section are **reverse-chronological** (newest first), matching the filename year prefix. Ordering key is the **start date (month and year)** of each entry, latest first; ties keep the existing relative order. Filename suffixes (`_1/_2/_3`) never override dates (e.g. `2024_xffl_2` 11/2024, `2024_xffl_3` 10/2024, `2024_xffl_1` 03/2024). Re-check the order whenever you insert or re-date an entry.

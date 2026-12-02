@@ -341,6 +341,7 @@ curriculum-boldnames.bib
 # PRIVATE: contact data, full CV (contains phone/address/birth year) and annual reports
 cv/technical/private_data.tex
 cv/curriculum.pdf
+cv/curriculum_short.pdf
 reports/
 # censored build intermediates
-curriculum_censored-boldnames.bib
+*-boldnames.bib

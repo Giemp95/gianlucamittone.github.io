@@ -7,7 +7,7 @@ Personal homepage and CV of Gianluca Mittone, postdoctoral researcher in compute
 | Part | State |
 |---|---|
 | LaTeX CV (`cv/`) | Done and checked against the PhD and postdoc annual reports. 8 pages, automatic layout. |
-| Published CV | `cv/curriculum_censored.pdf` (no private contact data). |
+| Published CVs | `cv/curriculum_censored.pdf` (full) and `cv/curriculum_short_censored.pdf` (3–4 pages, for RTD-A/B and EU postdoc applications). Neither contains private contact data or a photo. |
 | GitHub Pages website | Not started. It will be generated from the CV sources (see below). |
 
 ## Repository layout
@@ -19,7 +19,9 @@ Personal homepage and CV of Gianluca Mittone, postdoctoral researcher in compute
 | `cv/content/<topic>/YYYY_name.tex` | One CV entry per file (positions, education, projects, teaching, awards, events, service, ...). |
 | `cv/bibliography.bib` | Publications (BibTeX/biblatex). |
 | `cv/technical/` | Style macros, automatic page layout, sidebar. |
-| `cv/curriculum_censored.pdf` | The only PDF versioned in the repo and linked from the site. |
+| `cv/curriculum_censored.pdf`, `cv/curriculum_short_censored.pdf` | The only PDFs versioned in the repo and linked from the site. |
+| `cv/build.sh` | Builds the four CV variants. |
+| `cv/profile.jpg` | Photo for the website only (not in the PDFs). |
 | `CLAUDE.md` | Repository rules (privacy, what is versioned, commits). |
 
 ## How the CV works
@@ -34,21 +36,16 @@ Personal homepage and CV of Gianluca Mittone, postdoctoral researcher in compute
 
 Requirements: `pdflatex`, `biber` and `latexmk` (TeX Live). Always build from inside `cv/`.
 
-Censored CV, the version to publish. It works on a fresh clone:
+Build all variants (full and short, private and censored):
 
 ```
 cd cv
-latexmk -pdf -interaction=nonstopmode -jobname=curriculum_censored -pretex='\def\censored{}' -usepretex curriculum.tex
+./build.sh
 ```
 
-Full CV, for personal use only. It needs the private file described below:
+The censored builds are the ones to publish and work on a fresh clone. The private builds (`curriculum.pdf`, `curriculum_short.pdf`) need the private file described below. Flags: `\def\censored{}` omits private contact data, `\def\shortcv{}` selects the short CV.
 
-```
-cd cv
-latexmk -pdf -interaction=nonstopmode curriculum.tex
-```
-
-After a change, rebuild and check the log (no errors, no missing citations, no `Overfull \hbox`) and look at every page. Rebuild the censored PDF before committing, so the published PDF matches the sources.
+After a change, rebuild and check the log (no errors, no missing citations, no `Overfull \hbox`) and look at every page. Rebuild before committing, so the published PDF matches the sources.
 
 ## Privacy
 
@@ -56,8 +53,8 @@ The repository backs a public website, so nothing private is committed, history 
 
 - **Private contact data** (phone numbers, home address, birth year, family status, alternative email) lives only in `cv/technical/private_data.tex`, which is **git-ignored**. If the file is missing, the build simply leaves those lines out.
 - **`cv/curriculum.pdf`** (full CV with contact data) and **`reports/`** (annual reports) are **git-ignored**. Never publish or link them.
-- **Only `cv/curriculum_censored.pdf` is published.** Before every commit, check `git status` and run a quick search of the censored PDF for private values.
-- The photo `cv/profile.jpg` is versioned, so it becomes public with the site.
+- **Only the two censored PDFs are published** (`cv/curriculum_censored.pdf`, `cv/curriculum_short_censored.pdf`). Before every commit, check `git status` and run a quick search of the censored PDF for private values.
+- The photo `cv/profile.jpg` is versioned for the website only (the PDFs no longer use it), so it becomes public with the site.
 - If the old history was ever exposed, note that GitHub may keep unreachable commits fetchable by hash for a while. Deleting and recreating the repository is the only complete fix.
 
 ## Caveats
