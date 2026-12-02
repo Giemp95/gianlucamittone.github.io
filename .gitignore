@@ -333,3 +333,14 @@ auto/*
 # option is specified. Footnotes are the stored in a file with suffix Notes.bib.
 # Uncomment the next line to have this generated file ignored.
 #*Notes.bib
+
+## Project-specific
+.DS_Store
+# auto-written by \addboldnames in cv/curriculum.tex
+curriculum-boldnames.bib
+# PRIVATE: contact data, full CV (contains phone/address/birth year) and annual reports
+cv/technical/private_data.tex
+cv/curriculum.pdf
+reports/
+# censored build intermediates
+curriculum_censored-boldnames.bib
