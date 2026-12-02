@@ -1,5 +1,73 @@
 # gianlucamittone.github.io
-Gianluca Mittone's personal homepage and CV.
 
-- `cv/` – LaTeX source of the CV (build with `latexmk -pdf curriculum.tex` from inside `cv/`) and the published PDFs.
-- GitHub Pages site: coming soon.
+Personal homepage and CV of Gianluca Mittone, postdoctoral researcher in computer science (HPC and AI, Federated Learning) at the University of Turin.
+
+## Status
+
+| Part | State |
+|---|---|
+| LaTeX CV (`cv/`) | Done and checked against the PhD and postdoc annual reports. 8 pages, automatic layout. |
+| Published CV | `cv/curriculum_censored.pdf` (no private contact data). |
+| GitHub Pages website | Not started. It will be generated from the CV sources (see below). |
+
+## Repository layout
+
+| Path | Content |
+|---|---|
+| `cv/` | Self-contained LaTeX CV project. Rules for contributors and for Claude Code: [cv/CLAUDE.md](cv/CLAUDE.md). |
+| `cv/curriculum.tex` | Main file: preamble, section headings and the ordered list of entries. |
+| `cv/content/<topic>/YYYY_name.tex` | One CV entry per file (positions, education, projects, teaching, awards, events, service, ...). |
+| `cv/bibliography.bib` | Publications (BibTeX/biblatex). |
+| `cv/technical/` | Style macros, automatic page layout, sidebar. |
+| `cv/curriculum_censored.pdf` | The only PDF versioned in the repo and linked from the site. |
+| `CLAUDE.md` | Repository rules (privacy, what is versioned, commits). |
+
+## How the CV works
+
+- The CV is assembled from many small single-entry `.tex` files, so adding or changing an activity means editing one file and one `\entry{...}` line in `curriculum.tex`.
+- Entries inside each section are listed newest first by start date. File names start with the year of the first date shown in the entry.
+- Pagination is automatic: entries are unbreakable boxes, page 1 is narrow beside the blue sidebar and the following pages use the wide column. Never add manual page breaks.
+- Entries commented out as `%\entry{...} %` exist as files but are deliberately hidden (for example tutorships, PhD courses and seminars, research groups, and the Program Committee roles that moved to the Review activity entry).
+- Reviewing and Program Committee membership are kept in a single Review activity entry. Organised events have one entry each in Events Organization.
+
+## Building
+
+Requirements: `pdflatex`, `biber` and `latexmk` (TeX Live). Always build from inside `cv/`.
+
+Censored CV, the version to publish. It works on a fresh clone:
+
+```
+cd cv
+latexmk -pdf -interaction=nonstopmode -jobname=curriculum_censored -pretex='\def\censored{}' -usepretex curriculum.tex
+```
+
+Full CV, for personal use only. It needs the private file described below:
+
+```
+cd cv
+latexmk -pdf -interaction=nonstopmode curriculum.tex
+```
+
+After a change, rebuild and check the log (no errors, no missing citations, no `Overfull \hbox`) and look at every page. Rebuild the censored PDF before committing, so the published PDF matches the sources.
+
+## Privacy
+
+The repository backs a public website, so nothing private is committed, history included.
+
+- **Private contact data** (phone numbers, home address, birth year, family status, alternative email) lives only in `cv/technical/private_data.tex`, which is **git-ignored**. If the file is missing, the build simply leaves those lines out.
+- **`cv/curriculum.pdf`** (full CV with contact data) and **`reports/`** (annual reports) are **git-ignored**. Never publish or link them.
+- **Only `cv/curriculum_censored.pdf` is published.** Before every commit, check `git status` and run a quick search of the censored PDF for private values.
+- The photo `cv/profile.jpg` is versioned, so it becomes public with the site.
+- If the old history was ever exposed, note that GitHub may keep unreachable commits fetchable by hash for a while. Deleting and recreating the repository is the only complete fix.
+
+## Caveats
+
+- Some figures are hard-coded in `cv/content/statements/personal_statement.tex` (publication count, H-index). The H-index comes from Google Scholar and must be updated by hand when it changes.
+- The `\censored` flag only omits the private lines of the sidebar. If new private data is added elsewhere, move it into `private_data.tex` as well.
+- `curriculum.tex` ends with a flush (`\par\penalty-10000`) that stops the final entry being lost when it falls alone on a new page. Keep it.
+- Never write `\'{\i}` in `bibliography.bib`; use `\'i` or the literal `í`.
+- Spelling is British English.
+
+## Website plan
+
+The GitHub Pages site will live at the repository root (`index.html`, `assets/`, ...), decoupled from the LaTeX tree. Its text will be derived from `cv/content/` and `cv/bibliography.bib`, never duplicated by hand, and it will link only to `cv/curriculum_censored.pdf`.
