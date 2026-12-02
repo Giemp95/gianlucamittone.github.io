@@ -25,7 +25,7 @@
 \newcommand\cvsection[1]{\g@addto@macro\pendinghead{\headright{#1}\is}}
 \newcommand\cvsubsection[1]{%
     \ifx\pendinghead\@empty\g@addto@macro\pendinghead{\vspace*{2.5ex}}\fi
-    \g@addto@macro\pendinghead{\textbf{\large\color{cvblue} #1}\is}}
+    \g@addto@macro\pendinghead{{\color{cvaccent}\fontseries{sb}\selectfont\large #1}\is}}
 
 % Column geometry of the current mode (same values as the old minipages)
 \newcommand\setentrymode{%

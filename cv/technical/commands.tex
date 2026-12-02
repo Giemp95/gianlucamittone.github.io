@@ -28,20 +28,23 @@
   	\fi
 }
 
-% Bold stuff that doesn’t got broken into lines
-\newcommand{\dates}[1]{\hfill\mbox{\color{gray}#1}}
+% Entry title: semibold navy
+\newcommand{\entrytitle}[1]{{\color{cvblue}\fontseries{sb}\selectfont\normalsize #1}}
+
+% Dates, right-aligned in the accent colour and never broken into lines
+\newcommand{\dates}[1]{\hfill\mbox{\color{cvaccent}\fontseries{sb}\selectfont\small #1}}
 
 % Item spacing
-\newcommand{\is}{\par\vskip.5ex plus .4ex} 
+\newcommand{\is}{\par\vskip.6ex plus .4ex}
 
-% Small itemized text
-\newcommand{\smaller}[1]{{\small$\diamond$\ #1}}
+% Small itemized text with a small accent square as marker
+\newcommand{\smaller}[1]{{\small\raisebox{.2ex}{\color{cvaccent}\rule{.8ex}{.8ex}}\hspace{.55em}#1}}
 
-% Left column headings
-\newcommand{\headleft}[1]{\vspace*{3ex}\textbf{\textbf{#1}}\par\vspace*{-1.5ex}\hrulefill\par\vspace*{0.7ex}}
+% Left column (sidebar) headings: tracked small capitals in the light accent, thin rule
+\newcommand{\headleft}[1]{\vspace*{1.8ex}{\color{cvaccentlight}\fontseries{sb}\selectfont\small\textls[120]{\MakeUppercase{#1}}}\par\vspace*{-1.2ex}{\color{white!35!cvblue}\hrulefill}\par\vspace*{0.7ex}}
 
-% Main headings
-\newcommand{\headright}[1]{\vspace*{2.5ex}\textbf{\Large\color{cvblue}\textbf{#1}}\par\vspace*{-2ex}{\color{cvblue}\hrulefill}\par}
+% Main headings: tracked navy capitals, accent bar over a thin grey rule
+\newcommand{\headright}[1]{\vspace*{3ex}{\color{cvblue}\fontseries{sb}\selectfont\large\textls[100]{\MakeUppercase{#1}}}\par\vspace*{-.6ex}\hbox to\hsize{\rlap{\color{cvaccent}\rule[-.55pt]{16mm}{1.6pt}}\color{cvrule}\rule{\hsize}{.5pt}}\par\vspace*{.9ex}}
 
 % Create bibliography with bold author name
 \makeatletter

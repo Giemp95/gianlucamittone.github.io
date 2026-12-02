@@ -35,7 +35,7 @@ A new topic folder requires a new section in `curriculum.tex` (and a page-fit ch
 ## Entry anatomy (follow it exactly)
 
 ```latex
-\textbf{\normalsize <Title>} \dates{<MM/YYYY -- MM/YYYY|present>} \\
+\entrytitle{<Title>} \dates{<MM/YYYY -- MM/YYYY|present>} \\
 \href{<URL>}{\color{cvblue}<URL>} \\                      % optional link line
 \small{<Institution / venue / programme> - Role: \textit{<Role>}}
 \is                                                          % entry terminator
@@ -46,7 +46,7 @@ A new topic folder requires a new section in `curriculum.tex` (and a page-fit ch
 
 Conventions observed in all existing files:
 
-- **Line 1**: bold `\normalsize` title, then `\dates{...}` (right-aligned, grey, unbreakable), then `\\`. Dates are `MM/YYYY`; ranges are always written `MM/YYYY -- MM/YYYY` (spaces around `--`); open ranges end in `present`; a single-month event is just `MM/YYYY`. `\dates{}` always sits on the **title line** (never inside the info line).
+- **Line 1**: `\entrytitle{...}` title (semibold navy), then `\dates{...}` (right-aligned, accent colour, unbreakable), then `\\`. Dates are `MM/YYYY`; ranges are always written `MM/YYYY -- MM/YYYY` (spaces around `--`); open ranges end in `present`; a single-month event is just `MM/YYYY`. `\dates{}` always sits on the **title line** (never inside the info line).
 - **Link line** (optional, when a URL exists): `\href{URL}{\color{cvblue}URL} \\` (some files wrap it in `\small{...}` when it sits on its own line after the title; match siblings). Funded projects append the budget: `(ACRONYM -- \emph{€ 8M})`.
 - **Info line(s)** in `\small{...}`: institution/place, then ` - Role: \textit{...}` or `- Supervisor: \textit{Prof. ...}`. For projects the role line is `\small{Participant}` / `Principal Investigator` / `Co-Principal Investigator`.
 - **Description bullets** use `\smaller{...}` (renders a `◇` bullet), one per sentence-group, each terminated with ` \\` except the last. Only entries that need a description have them (software, research experience, education, experience abroad, teaching); awards, conferences, events, projects, PhD schools normally have none.

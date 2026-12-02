@@ -10,9 +10,18 @@
 % Zero side margins: horizontal placement is done by the entry boxes (technical/layout.tex)
 \usepackage[left = 0mm, right = 0mm, top = 6mm, bottom = 8mm, nohead, nofoot]{geometry}
 \usepackage[stretch = 25, shrink = 25, tracking=true, letterspace=30]{microtype}  
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro} % Source Sans Pro: one humanist sans family in several weights
 \usepackage{graphicx}
 \usepackage{xcolor}
-\definecolor{cvblue}{HTML}{304263}
+% Palette: deep navy (sidebar, headings, links), one teal accent, neutral greys
+\definecolor{cvblue}{HTML}{1F3558}
+\definecolor{cvaccent}{HTML}{178A94}
+\definecolor{cvaccentlight}{HTML}{7BD0D5} % accent on dark backgrounds
+\definecolor{cvgray}{HTML}{5C6676}
+\definecolor{cvrule}{HTML}{D3D9E2}
+\definecolor{cvlight}{HTML}{EFF3F8}
+\usepackage{lastpage}
 \usepackage{marvosym}
 \usepackage{fontawesome}
 \usepackage{enumitem}
@@ -26,6 +35,7 @@
 % Shorter references (printed through cite commands, see technical/commands.tex): no ISBN/ISSN/editors, and no URL when a DOI is present
 \AtEveryCitekey{\clearfield{isbn}\clearfield{issn}\clearname{editor}\iffieldundef{doi}{}{\clearfield{url}}}
 \usepackage[colorlinks = true, urlcolor = white, linkcolor = white]{hyperref}
+\urlstyle{same} % URLs and DOIs in the body font, not typewriter
 
 % Input custom commands and macros
 \input{technical/commands.tex}

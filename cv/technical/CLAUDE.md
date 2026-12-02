@@ -16,9 +16,11 @@ These files define the look of the CV. Changes here affect **every page**; modif
 
 ## Rules
 
-- Single colour palette: `cvblue` (`#304263`), defined in `curriculum.tex`; use it (or `cvblue!83` for the sidebar) – don't introduce new colours.
+- **Design system** (redesign of 2026-12-02): one typeface family, *Source Sans Pro* (`sourcesanspro`, semibold via `\fontseries{sb}`); a deep navy `cvblue` (`#1F3558`: sidebar, titles, links) plus **one** teal accent `cvaccent` (`#178A94`; `cvaccentlight` `#7BD0D5` on dark backgrounds) and neutrals `cvgray`, `cvrule`, `cvlight`, all defined in `curriculum.tex`. Don't introduce other colours or fonts.
+- Entry anatomy macros (`commands.tex`): `\entrytitle{..}` (semibold navy title), `\dates{..}` (accent, right-aligned), `\smaller{..}` (accent square bullet), `\headright`/`\headleft` (tracked capitals; the section heading has a teal bar over a grey rule), sub-headings in `layout.tex` (accent). Every entry title uses `\entrytitle`, never `\textbf{\normalsize ..}`.
+- `left_banner.tex` also draws the footer (name and page `n / N`, via `lastpage`) in the bottom margin of every page; it has no effect on the layout.
 - Don't change `\is`, spacing constants or the column widths/offsets (`0.57`, `0.87`, `0.33`, `0.03`) casually; they appear both in `layout.tex` and in the sidebar/strip files. The sidebar keeps its fixed `293mm` height.
 - `\headright`/`\headleft` are the rendering macros for headings; in curriculum.tex headings are produced only through `\cvsection`/`\cvsubsection` (which call `\headright`/the sub-heading style inside the next entry's box). Entries must not define their own headings.
 - New macros go in `commands.tex` with a one-line `%` comment above, matching the existing style (tab indentation).
 - Sidebar text edits (Profile Summary, Skills) are content edits in disguise: keep claims consistent with `../content/statements/personal_statement.tex` and don't invent skills or proficiency levels (`\resume{x}{y}` values come from the user).
-- `profile.jpg` is referenced from the project root path; keep the filename or update `left_column.tex`.
+- The photo `profile.jpg` appears in the sidebar of the private builds only (`\ifdefined\censored` in `left_column.tex`); the censored PDFs omit it.

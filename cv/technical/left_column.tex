@@ -1,25 +1,44 @@
 \begin{minipage}[t]{0.33\textwidth}
 
 	% Left column -- top dark rectangle
-	\colorbox{cvblue}{\begin{minipage}[t][5mm][t]{\textwidth}\null\hfill\null\end{minipage}}
+	\colorbox{cvblue!60!black}{\begin{minipage}[t][5mm][t]{\textwidth}\null\hfill\null\end{minipage}}
 
 	\vspace{-.2ex} % Eliminates the small gap
-	\colorbox{cvblue!83}{
+	\colorbox{cvblue}{
 		\color{white}  %% LEFT BOX
 		\kern0.09\textwidth\relax% Left margin provided explicitly
 		
 		\begin{minipage}[t][293mm][t]{0.82\textwidth}
 			\raggedright
-			\vspace*{2.5ex}
+			\vspace*{1.5ex}
 
-			% Author's name
-			{\Large Gianluca \textbf{Mittone}} \\[3ex]
+			% Author's name and role
+			% (each block is closed with \par inside its group, so its own line spacing is used)
+			{\fontsize{26}{28.5}\selectfont Gianluca\\\fontseries{sb}\selectfont Mittone\par}
+			\vspace{1.4ex}
+			{\color{cvaccentlight}\fontseries{sb}\selectfont\small\linespread{1.25}\selectfont\textls[80]{POSTDOCTORAL RESEARCHER}\par}
+			{\small\linespread{1.25}\selectfont HPC \& Artificial Intelligence\\University of Turin\par}
+			\vspace{1.6ex}
+			{\color{cvaccentlight}\rule{12mm}{1.6pt}}
+
+			% Rounded profile picture: private builds only (the censored PDFs omit it)
+			\ifdefined\censored\else
+			\vspace{1.6ex}
+			\hfill\null\begin{tikzpicture}
+				\begin{scope}
+					\clip [rounded corners=.6cm] (0,0) rectangle coordinate (centerpoint) (3.2,3.2cm);
+					\node [inner sep=0pt] at (centerpoint) {\includegraphics[width=0.56\textwidth]{profile.jpg}};
+				\end{scope}
+			\end{tikzpicture}\hfill\null
+			\fi
 
 			\headleft{Profile Summary}
+			{\small
 			Early-stage academic researcher designing, experimenting, and validating innovative HPC-oriented AI approaches.
 			Proficient in distributed Deep Learning algorithms and tools, particularly in Federated Learning techniques.
 			Experienced user of many Top500 HPC systems.
 			Maintainer and developer of different open-source research software repositories.
+			}
 
 			\headleft{Contact details}
 			{\small
@@ -37,7 +56,7 @@
 
 			\headleft{Skills}
 			{\small
-				\begin{itemize}
+				\begin{itemize}[label=\color{cvaccentlight}\textbullet]
 					\item Python
 					\item C/C++
 					\item PyTorch, Transformers, Datasets, Pandas, Numpy, Wandb

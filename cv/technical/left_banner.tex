@@ -1,9 +1,17 @@
-% Left blue strip drawn in the background of every page except the first
+% Left navy strip with a thin accent edge, drawn in the background of every page except the first
 % (page 1 has the sidebar of left_column.tex instead).
 \AddToShipoutPictureBG{%
     \ifnum\value{page}>1
         \AtPageUpperLeft{%
-            \put(0,-\LenToUnit{5mm}){\color{cvblue}\rule{.03\paperwidth}{5mm}}%
-            \put(0,-\LenToUnit{\paperheight}){\color{cvblue!83}\rule{.03\paperwidth}{\dimexpr\paperheight-5mm+1pt\relax}}%
+            \put(0,-\LenToUnit{5mm}){\color{cvblue!60!black}\rule{.03\paperwidth}{5mm}}%
+            \put(0,-\LenToUnit{\paperheight}){\color{cvblue}\rule{.03\paperwidth}{\dimexpr\paperheight-5mm+1pt\relax}}%
+            \put(.03\paperwidth,-\LenToUnit{\paperheight}){\color{cvaccent}\rule{1.2pt}{\paperheight}}%
         }%
     \fi}
+
+% Discreet footer on every page: name and page number (inside the bottom margin, no layout impact)
+\AddToShipoutPictureFG{%
+    \AtPageLowerLeft{%
+        \put(\LenToUnit{\ifnum\value{page}=1 .33\paperwidth+2em\else .03\paperwidth+2em\fi},\LenToUnit{3.2mm}){%
+            \parbox{\ifnum\value{page}=1 .57\paperwidth\else .87\paperwidth\fi}{\color{cvgray}\fontsize{7.5}{9}\selectfont\textls[60]{GIANLUCA MITTONE\ \ \textbullet\ \ CURRICULUM VITAE}\hfill\thepage\,/\,\pageref*{LastPage}}}%
+    }}

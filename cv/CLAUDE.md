@@ -14,7 +14,7 @@ Folder-specific rules: [content/CLAUDE.md](content/CLAUDE.md) (entries) and [tec
 | `content/<topic>/YYYY_name.tex` | One CV entry per file (see content/CLAUDE.md). |
 | `technical/` | Style macros (`commands.tex`), automatic page-flow macros (`layout.tex`), page-1 sidebar (`left_column.tex`), left strip for pages 2+ (`left_banner.tex`). |
 | `bibliography.bib` | BibTeX/biblatex database for the Publications section. Entries are printed with `\printpublication{key}`. |
-| `profile.jpg` | Photo, **not used in the PDFs** (dropped on purpose, 2026-12-02); kept for the website only. |
+| `profile.jpg` | Photo: shown in the sidebar of the **private** builds only; omitted from the censored PDFs (and used by the website). |
 | `build.sh` | Builds the four variants (below). |
 | `technical/private_data.tex` | **Git-ignored, never commit.** Phone, address, birth year, family status (macros `\privatecontact`, `\privatepersonal` used by `left_column.tex`). Missing on a fresh clone: the build then simply omits these lines. |
 | `curriculum_censored.pdf`, `curriculum_short_censored.pdf` | The published CVs (full and short), built without `private_data.tex`. Versioned. |

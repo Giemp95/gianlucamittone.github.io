@@ -21,7 +21,7 @@ Personal homepage and CV of Gianluca Mittone, postdoctoral researcher in compute
 | `cv/technical/` | Style macros, automatic page layout, sidebar. |
 | `cv/curriculum_censored.pdf`, `cv/curriculum_short_censored.pdf` | The only PDFs versioned in the repo and linked from the site. |
 | `cv/build.sh` | Builds the four CV variants. |
-| `cv/profile.jpg` | Photo for the website only (not in the PDFs). |
+| `cv/profile.jpg` | Photo for the website; shown in the sidebar of the private PDFs only, never in the censored ones. |
 | `CLAUDE.md` | Repository rules (privacy, what is versioned, commits). |
 
 ## How the CV works
@@ -54,7 +54,7 @@ The repository backs a public website, so nothing private is committed, history 
 - **Private contact data** (phone numbers, home address, birth year, family status, alternative email) lives only in `cv/technical/private_data.tex`, which is **git-ignored**. If the file is missing, the build simply leaves those lines out.
 - **`cv/curriculum.pdf`** (full CV with contact data) and **`reports/`** (annual reports) are **git-ignored**. Never publish or link them.
 - **Only the two censored PDFs are published** (`cv/curriculum_censored.pdf`, `cv/curriculum_short_censored.pdf`). Before every commit, check `git status` and run a quick search of the censored PDF for private values.
-- The photo `cv/profile.jpg` is versioned for the website only (the PDFs no longer use it), so it becomes public with the site.
+- The photo `cv/profile.jpg` is versioned for the website and the private PDFs (the censored PDFs omit it), so it becomes public with the site.
 - If the old history was ever exposed, note that GitHub may keep unreachable commits fetchable by hash for a while. Deleting and recreating the repository is the only complete fix.
 
 ## Caveats
