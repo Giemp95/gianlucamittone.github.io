@@ -1,0 +1,238 @@
+% !TeX spellcheck = en_GB
+% !TeX program = pdflatex
+%
+% LuxSleek-CV 1.1 LaTeX template
+% Author: Andreï V. Kostyrka, University of Luxembourg
+
+\documentclass[11pt, a4paper]{article} 
+
+\usepackage[british]{babel}  
+% Zero side margins: horizontal placement is done by the entry boxes (technical/layout.tex)
+\usepackage[left = 0mm, right = 0mm, top = 6mm, bottom = 8mm, nohead, nofoot]{geometry}
+\usepackage[stretch = 25, shrink = 25, tracking=true, letterspace=30]{microtype}  
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{cvblue}{HTML}{304263}
+\usepackage{marvosym}
+\usepackage{fontawesome}
+\usepackage{enumitem}
+\setlist{parsep = 0pt, topsep = 0pt, partopsep = 1pt, itemsep = 1pt, leftmargin = 6mm}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage[autostyle]{csquotes} % necessary for biblatex
+\usepackage[backend=biber,
+            sorting=nyt,
+            natbib]{biblatex}
+\usepackage[colorlinks = true, urlcolor = white, linkcolor = white]{hyperref}
+
+% Input custom commands and macros
+\input{technical/commands.tex}
+% Automatic page flow (entries, headings) and left strip drawn on pages 2+
+\input{technical/layout.tex}
+\input{technical/left_banner.tex}
+
+% Import bibliogrpahy and highlight (bold) the given author's name
+\addboldnames{{Mittone, Gianluca}}
+\addbibresource{bibliography.bib}
+\bibliography{bibliography.bib}
+% --------------------------------------------------------------------------------------%
+% Private contact data (git-ignored); the censored build defines \censored before \documentclass and skips it
+\providecommand\privatecontact{}\providecommand\privatepersonal{}
+\IfFileExists{technical/private_data.tex}{\ifdefined\censored\else\input{technical/private_data.tex}\fi}{}
+
+\begin{document}
+
+% Style definitions -- killing the unnecessary space and adding the skips explicitly
+\setlength{\topskip}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\fboxsep}{0pt}
+\pagestyle{empty}
+\raggedbottom
+\offinterlineskip % entries are boxes: all vertical spacing is inside them
+
+% Page-1 sidebar, drawn in the page background (the text flows beside it)
+\newsavebox\sidebarbox
+\savebox\sidebarbox{\input{technical/left_column.tex}}
+\AddToShipoutPictureBG*{\AtPageUpperLeft{\put(0,-\LenToUnit{\ht\sidebarbox}){\usebox\sidebarbox}}}
+
+    %-------------------------------%
+    \cvsection{Personal Statement}
+    \entry{content/statements/personal_statement.tex}
+
+    %-------------------------------%
+    \cvsection{Research Experience}
+    %\entry{content/research_experience/2024_prof_suiss.tex} %
+    \entry{content/research_experience/2024_postdoc_turin.tex}
+    %\entry{content/research_experience/2022_tutor.tex} %
+    %\entry{content/research_experience/2021_tutor.tex} %
+    \entry{content/research_experience/2020_scholar.tex}
+    %\entry{content/research_experience/2019_intern.tex} %
+    %\entry{content/research_experience/2017_intern.tex} %
+
+    %-------------------------------%
+    \cvsection{Education}
+    \entry{content/education/2020_phd.tex}
+    \entry{content/education/2017_msc.tex}
+    \entry{content/education/2014_bsc.tex}
+    %\entry{content/education/2009_hs.tex}
+
+    %-------------------------------%
+    \cvsubsection{PhD Schools}
+    \entry{content/phd_schools/2023_pavia.tex}
+    \entry{content/phd_schools/2022_losanna.tex}
+    \entry{content/phd_schools/2022_deephealth.tex}
+    \entry{content/phd_schools/2021_fiuggi.tex}
+    %\entry{content/phd_schools/2021_phd_seminars.tex} %
+    %\entry{content/phd_schools/2021_phd_courses.tex} %
+
+    %-------------------------------%
+    \cvsection{Experience Abroad}
+    \entry{content/experience_abroad/2026_riken_sato.tex}
+    \entry{content/experience_abroad/2025_riken_sato.tex}
+    \entry{content/experience_abroad/2022_cambridge_lane.tex}
+    \entry{content/experience_abroad/2022_cambridge_lio.tex}
+
+    %-------------------------------%
+    \cvsection{Open-Source Software}
+    \entry{content/software/2025_fedscale.tex}
+    \entry{content/software/2023_xffl.tex}
+    \entry{content/software/2023_ffl.tex}
+    \entry{content/software/2022_mafl.tex}
+    \entry{content/software/2020_praise.tex}
+
+    %-------------------------------%
+    \cvsection{Awards and Mentions}
+    \entry{content/awards/2026_europar_paper.tex}
+    \entry{content/awards/2026_fgcs_reviewer.tex}
+    \entry{content/awards/2025_itadata_phd.tex}
+    \entry{content/awards/2023_praise.tex}
+    \entry{content/awards/2023_europar_symposium.tex}
+    \entry{content/awards/2023_europar_studentship.tex}
+    \entry{content/awards/2022_hpc_europa3.tex}
+
+    %-------------------------------%
+    \cvsection{Research Projects Participations}
+    \cvsubsection{International Projects}
+    \entry{content/projects/international/2026_fedscale.tex}
+    \entry{content/projects/international/2026_dyman.tex}
+    \entry{content/projects/international/2024_xffl_2.tex}
+    \entry{content/projects/international/2024_xffl_3.tex}
+    \entry{content/projects/international/2024_xffl_1.tex}
+    \entry{content/projects/international/2023_space.tex}
+    \entry{content/projects/international/2021_eupilot.tex}
+    \entry{content/projects/international/2021_textarossa.tex}
+    \entry{content/projects/international/2021_admire.tex}
+    \entry{content/projects/international/2020_claire_covid.tex}
+    \entry{content/projects/international/2020_deephealth.tex}
+
+    %-------------------------------%
+    \cvsubsection{National Projects}
+    \entry{content/projects/national/2026_ciren.tex}
+    \entry{content/projects/national/2025_it4lia.tex}
+    \entry{content/projects/national/2024_tim.tex}
+    \entry{content/projects/national/2024_benchmarking.tex}
+    \entry{content/projects/national/2024_lnm.tex}
+    \entry{content/projects/national/2023_hope.tex}
+    \entry{content/projects/national/2022_intesa.tex}
+    \entry{content/projects/national/2022_icsc.tex}
+    \entry{content/projects/national/2022_flaas.tex}
+    \entry{content/projects/national/2022_dfl.tex}
+
+    %-------------------------------%
+    \cvsection{Events Organization}
+    \entry{content/events/2026_itadata.tex}
+    \entry{content/events/2025_itadata.tex}
+    %\entry{content/events/2024_dml-icc.tex} %
+    %\entry{content/events/2024_ai4fcf.tex} %
+    \entry{content/events/2024_itadata.tex}
+    %\entry{content/events/2023_dml-icc.tex} %
+    %\entry{content/events/2023_wafl.tex} %
+    \entry{content/events/2023_fedmed.tex}
+
+    %-------------------------------%
+    \cvsection{Scientific Conferences Participations}
+    \entry{content/conferences/2026_europar.tex}
+    \entry{content/conferences/2025_sc.tex}
+    \entry{content/conferences/2024_sc.tex}
+    \entry{content/conferences/2024_itadata.tex}
+    \entry{content/conferences/2024_tpc.tex}
+    \entry{content/conferences/2024_hipeac.tex}
+    \entry{content/conferences/2023_itadata.tex}
+    \entry{content/conferences/2023_europar.tex}
+    \entry{content/conferences/2023_compsac.tex}
+    \entry{content/conferences/2023_cf.tex}
+    \entry{content/conferences/2023_www.tex}
+    \entry{content/conferences/2023_hipeac.tex}
+    \entry{content/conferences/2022_itwhpc.tex}
+    \entry{content/conferences/2022_pycon.tex}
+
+    %-------------------------------%
+    %\headright{Research Groups}\is
+    %RIKEN
+    %ICSC
+    %\entry{content/groups/2022_mlsys.tex}
+    %\entry{content/groups/2022_caraml.tex}
+    %\entry{content/groups/2021_cini.tex}
+    %\entry{content/groups/2019_alpha.tex}
+
+    %-------------------------------%
+    \cvsection{Review activity}
+    \entry{content/review_activity/review.tex}
+
+    %-------------------------------%
+    \cvsection{Teaching}
+    \entry{content/teaching/2026_mhpc.tex}
+    \entry{content/teaching/2025_mhpc.tex}
+    \entry{content/teaching/2024_tweb.tex}
+    \entry{content/teaching/2024_ictp_fm.tex}
+    \entry{content/teaching/2024_ictp.tex}
+    \entry{content/teaching/2024_supervision.tex}
+    \entry{content/teaching/2022_databeers.tex}
+    \entry{content/teaching/2021_phd_seminar.tex}
+
+    %-------------------------------%
+    \cvsection{Service and Outreach}
+    \entry{content/service/2026_outreach_schools.tex}
+    \entry{content/service/2022_researchers_night.tex}
+    \entry{content/service/2022_department_council.tex}
+    \entry{content/service/2022_phd_representative.tex}
+
+    %-------------------------------%
+    \cvsection{Publications}
+    \cvsubsection{Journal Articles}
+    \pub{DASCENZO2023320}
+    \pub{AGOSTA2022104679}
+    \pub{GALLONE202218}
+    \pub{arfat2022machine}
+    \pub{ALDINUCCI202113}
+    \pub{dascenzo2021machine}
+
+    %-------------------------------%
+    \cvsubsection{Conference Proceedings}
+    \pub{mittone26fldp}
+    \pub{scozzaro2026babylm}
+    \pub{oussama2026fedadaboost}
+    \pub{mittone2025benchmarking}
+    \pub{CasellaCMBRSCA24}
+    \pub{COLONNELLI20243}
+    \pub{mittone2023multiview}
+    \pub{mittone23mafl}
+    \pub{23:SAMOS}
+    \pub{22:ml4astro}
+    \pub{mittone2023ffl}
+    \pub{mittone2023dti}
+    \pub{arfat2023pooling}
+    \pub{21:DSD:textarossa}
+
+    %-------------------------------%
+    \cvsection{Miscellaneous}
+    \entry{content/miscellaneous/2026_proposals.tex}
+    \entry{content/miscellaneous/2026_collaborations.tex}
+
+% \end{document} would otherwise append blank pages (empty \clearpage); the last page is still shipped out by TeX itself
+% flush the last box: without this the final entry is lost when it lands alone on a new page
+\par\penalty-10000\relax
+\let\clearpage\relax
+\end{document}
+

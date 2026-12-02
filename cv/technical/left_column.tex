@@ -1,0 +1,76 @@
+\begin{minipage}[t]{0.33\textwidth}
+
+	% Left column -- top dark rectangle
+	\colorbox{cvblue}{\begin{minipage}[t][5mm][t]{\textwidth}\null\hfill\null\end{minipage}}
+
+	\vspace{-.2ex} % Eliminates the small gap
+	\colorbox{cvblue!83}{
+		\color{white}  %% LEFT BOX
+		\kern0.09\textwidth\relax% Left margin provided explicitly
+		
+		\begin{minipage}[t][293mm][t]{0.82\textwidth}
+			\raggedright
+			\vspace*{2.5ex}
+
+			% Author's name
+			{\Large Gianluca \textbf{Mittone}} \\[4ex]
+
+			% Author's (rounded) picture
+			\hfill\null\begin{tikzpicture} 
+				\begin{scope}
+					\clip [rounded corners=.6cm] (0,0) rectangle coordinate (centerpoint) (3.8,3.8cm); 
+					\node [inner sep=0pt] at (centerpoint) {\includegraphics[width=0.66\textwidth]{profile.jpg}}; 
+				\end{scope}
+			\end{tikzpicture}\hfill\null
+
+			\headleft{Profile Summary}
+			Early-stage academic researcher designing, experimenting, and validating innovative HPC-oriented AI approaches.
+			Proficient in distributed Deep Learning algorithms and tools, particularly in Federated Learning techniques.
+			Experienced user of many Top500 HPC systems.
+			Maintainer and developer of different open-source research software repositories.
+
+			\headleft{Contact details}
+			{\small
+				\MVAt\ gianluca.mittone@unito.it
+				\privatecontact
+			}
+
+			\headleft{Personal information}
+			{\small
+				\privatepersonal
+				Citizenship: \textbf{Italian}
+				\is
+				Languages: \textbf{Italian}, \textbf{English} (B2)
+			}
+
+			\headleft{Skills}
+			{\small
+				\begin{itemize}
+					\item Python \hspace{5mm}   \resume{10}{10}
+					\item C/C++  \hspace{4.1mm} \resume{6}{10}
+					\item PyTorch, Transformers, Datasets, Pandas, Numpy, Wandb
+					\item Bash, SSH, GnuPlot, SLURM
+					\item Docker, Apptainer
+					\item LaTeX, GitHub
+				\end{itemize}
+			}
+
+			\headleft{Online}
+			{\small
+				\textbf{ORCID}: \href{https://orcid.org/0000-0002-1887-6911}{0000-0002-1887-6911}
+				\is
+				\faHome\ \href{https://alpha.di.unito.it/gianluca-mittone}{alpha.di.unito.it/gianluca-mittone}
+				\is
+				\faGithubSquare\ \href{https://github.com/Giemp95}{github.com/Giemp95}
+				\is
+				\faLinkedinSquare\ \href{https://www.linkedin.com/in/gianluca-mittone}{linkedin.com/in/gianluca-mittone}
+				%\is
+				%\faFacebookSquare\ \href{https://www.facebook.com/gianluca.mittone}{facebook.com/gianluca.mittone} \\[0.5ex] 
+			}
+
+		\end{minipage}
+		\kern0.053\textwidth\relax%%Right margin provided explicitly to stretch the colourbox
+	}
+
+\end{minipage}%
+\hskip2em% Left margin for the white area

@@ -1,0 +1,116 @@
+% Point-based progress bar for skills visual description
+\newcommand\resume[2]{
+	\ifnum#1>#2
+		$#1 > #2$
+	\else
+    	\ifnum#1<0
+      		$#1 < 0$
+    	\else
+			\ifnum#2<0
+				$#2 < 0$
+			\else
+				\tikz{
+					\ifx#20
+					\else
+						\foreach \i in {1,...,#2} {
+							\filldraw[cvblue] (\i ex,0) circle (0.5ex);
+						};
+					\fi
+					\ifx#10
+					\else
+						\foreach \i in {1,...,#1} {
+							\filldraw[white] (\i ex,0) circle (0.5ex);
+						};
+					\fi
+				}
+			\fi
+    	\fi
+  	\fi
+}
+
+% Bold stuff that doesn’t got broken into lines
+\newcommand{\dates}[1]{\hfill\mbox{\color{gray}#1}}
+
+% Item spacing
+\newcommand{\is}{\par\vskip.5ex plus .4ex} 
+
+% Small itemized text
+\newcommand{\smaller}[1]{{\small$\diamond$\ #1}}
+
+% Left column headings
+\newcommand{\headleft}[1]{\vspace*{3ex}\textbf{\textbf{#1}}\par\vspace*{-1.5ex}\hrulefill\par\vspace*{0.7ex}}
+
+% Main headings
+\newcommand{\headright}[1]{\vspace*{2.5ex}\textbf{\Large\color{cvblue}\textbf{#1}}\par\vspace*{-2ex}{\color{cvblue}\hrulefill}\par}
+
+% Create bibliography with bold author name
+\makeatletter
+\def\hlblx@bibfile@name{\jobname -boldnames.bib} % auxiliary bibfile
+\newwrite\hlblx@bibfile
+\immediate\openout\hlblx@bibfile=\hlblx@bibfile@name
+
+\newcommand{\tempmaxup}[1]{\def\blx@maxcitenames{99}#1}
+
+\newcounter{hlblx@name}
+\setcounter{hlblx@name}{0}
+
+\newcommand*{\hlblx@writenametobib}[1]{%
+	\stepcounter{hlblx@name}%
+  	\edef\hlblx@tmp@nocite{%
+		\noexpand\AfterPreamble{%
+			\noexpand\setbox0\noexpand\vbox{%
+				\noexpand\hlblx@getmethehash{hlblx@name@\the\value{hlblx@name}}}}%
+  	}%
+  	\hlblx@tmp@nocite
+  	\immediate\write\hlblx@bibfile{%
+		@misc{hlblx@name@\the\value{hlblx@name}, author = {\unexpanded{#1}}, %
+			options = {dataonly=true},}%
+	}%
+}
+\AtEndDocument{%
+  \closeout\hlblx@bibfile}
+
+\addbibresource{\hlblx@bibfile@name}
+
+\newcommand*{\hlbxl@boldhashes}{}
+
+\DeclareNameFormat{hlblx@hashextract}{%
+	\xifinlist{\thefield{hash}}{\hlbxl@boldhashes}
+    {}
+    {\listxadd{\hlbxl@boldhashes}{\thefield{fullhash}}}}
+
+\DeclareCiteCommand{\hlblx@getmethehash}
+	{}
+	{\printnames[hlblx@hashextract][1-999]{author}}
+	{}
+	{}
+
+% user-level macros
+\newcommand*{\addboldnames}{\forcsvlist\hlblx@writenametobib}
+\newcommand*{\resetboldnames}{\def\hlbxl@boldhashes{}}
+\newcommand*{\mkboldifhashinlist}[1]{%
+  \xifinlist{\thefield{hash}}{\hlbxl@boldhashes}
+    {\mkbibbold{#1}}
+    {#1}}
+\makeatother
+\DeclareNameWrapperFormat{given-family:hash:bold}{%
+	\renewcommand*{\mkbibcompletename}{\mkboldifhashinlist}%
+  	#1}
+
+% Print full bibliographic entry for the given citation
+\DeclareCiteCommand{\printpublicationbase}[\tempmaxup]
+	{\usebibmacro{prenote}}
+	{\usedriver
+		{\DeclareNameAlias{sortname}{default}%
+		\DeclareNameWrapperAlias{default}{given-family:hash:bold}%
+		\defcounter{maxnames}{5}%
+		\defcounter{minnames}{5}}
+		{\thefield{entrytype}}}
+	{\multicitedelim}
+	{\usebibmacro{postnote}}
+
+% Change link color
+\newcommand{\colorlinks}[1]{{\hypersetup{allcolors=cvblue}#1}}
+
+% Print full bibliographic entry for the given citation (with custom color links)
+\newcommand{\printpublication}[1]{\colorlinks{\printpublicationbase{#1}}}

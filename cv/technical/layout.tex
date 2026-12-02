@@ -1,0 +1,61 @@
+% Automatic page flow.
+%
+% Every CV entry is typeset in an unbreakable box (so an entry never splits
+% across pages) and the boxes are stacked in the ordinary TeX page builder:
+% pages fill up and break by themselves, and nothing can overflow.
+%
+% Page 1 has the wide sidebar, so its text column is narrow (0.57 of the page);
+% as soon as an entry does not fit in the space left on page 1, the layout
+% switches (for good) to the wide column used by all following pages (0.87).
+% Section headings are glued to the first entry that follows them.
+%
+% User-level commands (used in curriculum.tex):
+%   \cvsection{Title}     main section heading
+%   \cvsubsection{Title}  sub-heading
+%   \entry{path}          insert one content/ file as an entry
+%   \pub{bibkey}          insert one publication
+\makeatletter
+\newif\ifnarrow \narrowtrue
+\newsavebox\entrybox
+\newlength\entryoff
+\newlength\entrywidth
+\newlength\entryavail
+\def\pendinghead{}
+
+\newcommand\cvsection[1]{\g@addto@macro\pendinghead{\headright{#1}\is}}
+\newcommand\cvsubsection[1]{%
+    \ifx\pendinghead\@empty\g@addto@macro\pendinghead{\vspace*{2.5ex}}\fi
+    \g@addto@macro\pendinghead{\textbf{\large\color{cvblue} #1}\is}}
+
+% Column geometry of the current mode (same values as the old minipages)
+\newcommand\setentrymode{%
+    \ifnarrow
+        \entryoff=\dimexpr.33\paperwidth+2em\relax
+        \entrywidth=\dimexpr.57\paperwidth\relax
+    \else
+        \entryoff=\dimexpr.03\paperwidth+2em\relax
+        \entrywidth=\dimexpr.87\paperwidth\relax
+    \fi}
+
+\newcommand\mkentrybox[1]{%
+    \setentrymode
+    \setbox\entrybox\vbox{\hsize=\entrywidth \parindent=0pt \parskip=0.6ex
+        \normalbaselines \sloppy \pendinghead #1\par}}
+
+\newcommand\typesetentry[1]{%
+    \par
+    \mkentrybox{#1}%
+    \ifnarrow
+        \ifdim\pagegoal<\maxdimen \entryavail=\pagegoal\relax\else\entryavail=\textheight\relax\fi
+        \advance\entryavail by -\pagetotal\relax
+        \ifdim\dimexpr\ht\entrybox+\dp\entrybox\relax>\entryavail
+            \narrowfalse\clearpage
+            \mkentrybox{#1}%
+        \fi
+    \fi
+    \gdef\pendinghead{}%
+    \hbox to\textwidth{\kern\entryoff\box\entrybox\hss}\penalty0 }
+
+\newcommand\entry[1]{\typesetentry{\input{#1}}}
+\newcommand\pub[1]{\typesetentry{\printpublication{#1}\is}}
+\makeatother

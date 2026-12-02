@@ -1,0 +1,9 @@
+% Left blue strip drawn in the background of every page except the first
+% (page 1 has the sidebar of left_column.tex instead).
+\AddToShipoutPictureBG{%
+    \ifnum\value{page}>1
+        \AtPageUpperLeft{%
+            \put(0,-\LenToUnit{5mm}){\color{cvblue}\rule{.03\paperwidth}{5mm}}%
+            \put(0,-\LenToUnit{\paperheight}){\color{cvblue!83}\rule{.03\paperwidth}{\dimexpr\paperheight-5mm+1pt\relax}}%
+        }%
+    \fi}
