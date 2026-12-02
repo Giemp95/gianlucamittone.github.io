@@ -345,3 +345,6 @@ cv/curriculum_short.pdf
 reports/
 # censored build intermediates
 *-boldnames.bib
+
+# generated website (site/build.py)
+_site/

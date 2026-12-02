@@ -1,0 +1,51 @@
+name: Build and deploy website
+
+# The site is generated from the CV sources (site/build.py) and published with
+# GitHub Pages (Settings > Pages > Source: GitHub Actions).
+# Only the censored PDFs committed in cv/ are published; the private builds are git-ignored.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate the website
+        run: python3 site/build.py --out _site
+
+      - name: Safety check (no private data in the published files)
+        run: |
+          if grep -R -I -n -i -E "Pessinetto|\+39 ?331|1995|gmail\.com" _site --include='*.html' --include='*.xml' --include='*.css'; then
+            echo "Private data found in the generated site"; exit 1
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

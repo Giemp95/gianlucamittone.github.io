@@ -8,7 +8,7 @@ Personal homepage and CV of Gianluca Mittone, postdoctoral researcher in compute
 |---|---|
 | LaTeX CV (`cv/`) | Done and checked against the PhD and postdoc annual reports. 8 pages, automatic layout. |
 | Published CVs | `cv/curriculum_censored.pdf` (full) and `cv/curriculum_short_censored.pdf` (3–4 pages, for RTD-A/B and EU postdoc applications). Neither contains private contact data or a photo. |
-| GitHub Pages website | Not started. It will be generated from the CV sources (see below). |
+| Website | Built (generator in `site/`), deployed by GitHub Actions to https://gianlucamittone.github.io. |
 
 ## Repository layout
 
@@ -21,6 +21,8 @@ Personal homepage and CV of Gianluca Mittone, postdoctoral researcher in compute
 | `cv/technical/` | Style macros, automatic page layout, sidebar. |
 | `cv/curriculum_censored.pdf`, `cv/curriculum_short_censored.pdf` | The only PDFs versioned in the repo and linked from the site. |
 | `cv/build.sh` | Builds the four CV variants. |
+| `site/` | Website generator (`build.py`) and static assets (CSS, fonts, photo). |
+| `.github/workflows/deploy.yml` | Builds and deploys the website. |
 | `cv/profile.jpg` | Photo for the website; shown in the sidebar of the private PDFs only, never in the censored ones. |
 | `CLAUDE.md` | Repository rules (privacy, what is versioned, commits). |
 
@@ -65,6 +67,13 @@ The repository backs a public website, so nothing private is committed, history 
 - Never write `\'{\i}` in `bibliography.bib`; use `\'i` or the literal `í`.
 - Spelling is British English.
 
-## Website plan
+## Website
 
-The GitHub Pages site will live at the repository root (`index.html`, `assets/`, ...), decoupled from the LaTeX tree. Its text will be derived from `cv/content/` and `cv/bibliography.bib`, never duplicated by hand, and it will link only to `cv/curriculum_censored.pdf`.
+The site is **generated from the CV sources** by `site/build.py` (Python standard library only) and deployed by `.github/workflows/deploy.yml` on every push to `main` (Settings > Pages > Source: GitHub Actions).
+
+- Pages: home (hero, about, experience, education, selected publications, awards, software), complete publications, and projects & activities.
+- Text, order and selection come from `cv/curriculum.tex`, `cv/content/` and `cv/bibliography.bib`: edit the CV, not the site. Unknown LaTeX macros or missing files make the build fail on purpose.
+- Only the two censored PDFs are published. Rebuild and commit them (`cv/build.sh`) together with any CV change, because CI does not compile LaTeX.
+- Preview locally with `python3 site/build.py` and open `_site/index.html`.
+- Design: same navy/teal identity and Source Sans typeface as the PDF, responsive, automatic dark mode, self-hosted fonts (no third-party requests or analytics).
+- The workflow fails if private values appear in the generated site.
